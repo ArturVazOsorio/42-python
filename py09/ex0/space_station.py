@@ -7,19 +7,22 @@
 #   By: aantela- <aantela-@student.42porto.com>      +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/23 19:45:24 by aantela-            #+#    #+#            #
-#   Updated: 2026/11/26 16:48:21 by aantela-           ###   ########.fr      #
+#   Updated: 2026/12/05 12:46:48 by aantela-           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import sys
 try:
-    from pydantic import BaseModel, Field, ValidationError
+    from pydantic import (BaseModel,    # type: ignore[import-not-found]
+                          Field,
+                          ValidationError)
 except ImportError:
     print("need be used in venv and install via pip install pydantic")
     sys.exit()
 from datetime import datetime
 
 
+# creation of model describing the param of each field
 class SpaceStation(BaseModel):
     station_id: str = Field(min_length=3, max_length=10)
     name: str = Field(min_length=1, max_length=50)
