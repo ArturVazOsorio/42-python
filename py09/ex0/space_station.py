@@ -7,18 +7,13 @@
 #   By: aantela- <aantela-@student.42porto.com>      +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/23 19:45:24 by aantela-            #+#    #+#            #
-#   Updated: 2026/12/05 12:46:48 by aantela-           ###   ########.fr      #
+#   Updated: 2026/12/07 12:45:33 by aantela-           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
-import sys
-try:
-    from pydantic import (BaseModel,    # type: ignore[import-not-found]
-                          Field,
-                          ValidationError)
-except ImportError:
-    print("need be used in venv and install via pip install pydantic")
-    sys.exit()
+from pydantic import (BaseModel,
+                      Field,
+                      ValidationError)
 from datetime import datetime
 
 
@@ -34,6 +29,7 @@ class SpaceStation(BaseModel):
     notes: str | None = Field(default=None, max_length=200)
 
 
+# test function
 def test_station(Station: SpaceStation) -> None:
     print(f"ID: {Station.station_id}")
     print(f"Name: {Station.name}")

@@ -7,18 +7,20 @@
 #   By: aantela- <aantela-@student.42porto.com>      +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/23 21:29:15 by aantela-            #+#    #+#            #
-#   Updated: 2026/12/05 12:47:05 by aantela-           ###   ########.fr      #
+#   Updated: 2026/12/07 12:50:41 by aantela-           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
-from pydantic import (BaseModel,            # type: ignore[import-not-found]
-                      Field, model_validator,
+from pydantic import (BaseModel,
+                      Field,
+                      model_validator,
                       ValidationError)
 from enum import Enum
 from typing import Any
 from datetime import datetime
 
 
+# enum for contact type
 class ContactType(str, Enum):
     RADIO = "radio"
     VISUAL = "visual"
@@ -26,6 +28,7 @@ class ContactType(str, Enum):
     TELEPATHIC = "telepathic"
 
 
+# base model for alien contact
 class AlienContact(BaseModel):
     contact_id: str = Field(min_length=5, max_length=15)
     timestamp: datetime
@@ -60,6 +63,7 @@ class AlienContact(BaseModel):
         return self
 
 
+# test function
 def test_contact(Contact: AlienContact) -> None:
     print(f"ID: {Contact.contact_id}")
     print(f"type: {Contact.contact_type.value}")
@@ -102,7 +106,8 @@ def main() -> None:
         test_contact(invalid_contact)
     except ValidationError as e:
         print("Expected validation error:")
-        print(e.errors()[0]["msg"])
+        message = e.errors()[0]["msg"]
+        print(message.removeprefix("Value error, "))
 
 
 if __name__ == "__main__":

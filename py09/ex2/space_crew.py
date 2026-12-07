@@ -7,11 +7,11 @@
 #   By: aantela- <aantela-@student.42porto.com>      +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/05 13:44:23 by aantela-            #+#    #+#            #
-#   Updated: 2026/12/05 13:44:24 by aantela-           ###   ########.fr      #
+#   Updated: 2026/12/07 12:52:45 by aantela-           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
-from pydantic import (BaseModel,            # type: ignore[import-not-found]
+from pydantic import (BaseModel,
                       Field, model_validator,
                       ValidationError)
 from enum import Enum
@@ -30,8 +30,8 @@ class Rank(str, Enum):
 class CrewMember(BaseModel):
     member_id: str = Field(min_length=3, max_length=10)
     name: str = Field(min_length=2, max_length=50)
-    rank: Rank  # Enum
-    age: int = Field(ge=18, le=80)  # ge=great our equal le=less our equal
+    rank: Rank
+    age: int = Field(ge=18, le=80)
     specialization: str = Field(min_length=3, max_length=30)
     years_experience: int = Field(ge=0, le=50)
     is_active: bool = Field(default=True)
@@ -134,9 +134,7 @@ def main() -> None:
         )
         print_mission(mission)
 
-        print("=========================================")
-        print("Expected validation error:")
-
+        print("\n=========================================")
         invalid_crew = [
             CrewMember(
                 member_id="C004",
@@ -166,6 +164,7 @@ def main() -> None:
             budget_millions=100.0,
         )
     except ValidationError as e:
+        print("Expected validation error:")
         message = e.errors()[0]["msg"]
         print(message.removeprefix("Value error, "))
 
